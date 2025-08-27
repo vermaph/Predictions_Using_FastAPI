@@ -1,0 +1,4 @@
+STEP01: start the server: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+STEP02: open the server locally@ http://0.0.0.0:8000/
+STEP03: Enter player stats
+STEP04: Note the player churn probability
