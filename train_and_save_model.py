@@ -3,7 +3,10 @@ import joblib
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
+
 
 DATA_PATH = "player_sessions.csv"  
 df = pd.read_csv(DATA_PATH)
@@ -27,9 +30,15 @@ y = df[target_column]
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
 
+# pipeline = Pipeline([
+#     ("imputer", SimpleImputer(strategy="mean")),  # fill missing numeric values with mean
+#     ("classifier", DecisionTreeClassifier(random_state=42))
+# ])
+
 pipeline = Pipeline([
-    ("imputer", SimpleImputer(strategy="mean")),  # fill missing numeric values with mean
-    ("classifier", DecisionTreeClassifier(random_state=42))
+    ("imputer", SimpleImputer(strategy="mean")),
+    ("scaler", StandardScaler()),
+    ("clf", LogisticRegression())
 ])
 
 pipeline.fit(X_train, y_train)
