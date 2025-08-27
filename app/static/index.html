@@ -1,0 +1,44 @@
+<!-- app/static/index.html -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Churn prediction demo</title>
+</head>
+<body>
+<h2>Churn prediction demo (FastAPI)</h2>
+<form id="form">
+<!-- inputs for each numeric feature -->
+sessions_last_7: <input name="sessions_last_7" value="2"><br>
+sessions_last_30: <input name="sessions_last_30" value="5"><br>
+avg_session_length: <input name="avg_session_length" value="30.5"><br>
+days_since_last_session: <input name="days_since_last_session" value="3"><br>
+purchases_last_30: <input name="purchases_last_30" value="0"><br>
+play_time_last_30: <input name="play_time_last_30" value="152.5"><br>
+in_game_currency_spent: <input name="in_game_currency_spent" value="0"><br>
+level: <input name="level" value="24"><br>
+<button type="submit">Predict</button>
+</form>
+
+
+<pre id="result"></pre>
+
+
+<script>
+document.getElementById('form').addEventListener('submit', async function(e){
+e.preventDefault();
+const form = e.target;
+const payload = {};
+for (let el of form.elements) {
+if (!el.name) continue;
+payload[el.name] = parseFloat(el.value);
+}
+const res = await fetch('/predict', {
+method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+});
+const data = await res.json();
+document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+})
+</script>
+</body>
+</html>
